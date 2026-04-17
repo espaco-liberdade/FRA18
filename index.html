@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula 18: A Cidade - Francês</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fontes Google (Playfair para títulos, Inter para leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --france-blue: #0055A4;
+            --france-red: #EF4135;
+            --france-white: #FFFFFF;
+            --text-dark: #1f2937;
+            --bg-color: #f3f4f6;
+            --card-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-color); 
+            color: var(--text-dark); 
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title-font { font-family: 'Playfair Display', serif; }
+        .fr-blue-text { color: var(--france-blue); }
+        .fr-red-text { color: var(--france-red); }
+
+        /* Container Principal com margens seguras para Mobile */
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* Botão Menu (Topo e Rodapé) */
+        .menu-btn {
+            display: block;
+            background-color: var(--text-dark);
+            color: #fff;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: var(--card-shadow);
+        }
+        .menu-btn:hover {
+            background-color: var(--france-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Cabeçalho da Aula */
+        .lesson-header { 
+            padding: 2rem 1.5rem; 
+            background: linear-gradient(to bottom right, #f0f5ff, #e0ebff);
+            border-left: 8px solid var(--france-blue); 
+            text-align: center; 
+            border-radius: 12px; 
+            margin-bottom: 2.5rem;
+        }
+        .lesson-header h2 { font-size: 1.2rem; color: var(--france-red); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;}
+        .lesson-header h1 { font-size: 2.4rem; color: var(--france-blue); margin: 0.5rem 0; line-height: 1.2; }
+        .lesson-header p { font-size: 1.05rem; color: #4b5563; margin-top: 1rem; }
+
+        /* Títulos de Seção */
+        .section-header { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.8rem; 
+            color: var(--france-blue); 
+            border-bottom: 3px solid var(--france-blue); 
+            padding-bottom: 0.5rem; 
+            margin-top: 2.5rem; 
+            margin-bottom: 1.5rem; 
+            display: flex; 
+            align-items: center; 
+        }
+        .section-header span { font-size: 2rem; margin-right: 0.8rem; }
+
+        /* Caixas de Texto (Gramática/Dicas) */
+        .grammar-box { 
+            background-color: #f9fafb; 
+            border: 1px solid #e5e7eb; 
+            border-radius: 12px; 
+            padding: 1.5rem; 
+            margin-bottom: 1.5rem; 
+        }
+        .grammar-box h4 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 1.4rem; 
+            color: var(--france-blue); 
+            margin-top: 0; 
+            margin-bottom: 1rem; 
+        }
+        
+        /* Dica de Pronúncia */
+        .pronunciation-tip { 
+            background-color: #fffbe6; 
+            border: 1px solid #fde68a; 
+            border-left: 5px solid #f59e0b; 
+            padding: 1.5rem; 
+            margin-top: 1.5rem; 
+            margin-bottom: 1.5rem;
+            border-radius: 12px; 
+        }
+        .pronunciation-tip h4 { color: #b45309; font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; margin-top: 0;}
+        .ipa-sound { font-weight: bold; color: #b45309; }
+
+        /* Tabelas Clássicas Otimizadas (Para Gramática) */
+        .table-wrapper { overflow-x: auto; margin-top: 1rem; margin-bottom: 1rem; border-radius: 8px; border: 1px solid #d1d5db; }
+        .grammar-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; min-width: 400px; }
+        .grammar-table th, .grammar-table td { border: 1px solid #d1d5db; padding: 12px; text-align: left; vertical-align: middle; }
+        .grammar-table th { background-color: #dbeafe; color: #1e3a8a; font-weight: 600; }
+        .grammar-table tr:nth-child(even) { background-color: #f3f4f6; }
+
+        /* Botão de Áudio Inline (Para as Tabelas de Gramática) */
+        .inline-audio-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin-left: 6px;
+            color: var(--france-blue);
+            transition: transform 0.2s;
+            padding: 0;
+            vertical-align: middle;
+        }
+        .inline-audio-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* ========================================================
+           GRID RESPONSIVO DE CARDS (Para Frases e Vocabulário)
+           ======================================================== */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* 1 coluna no mobile */
+            gap: 15px;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        @media (min-width: 600px) {
+            .vocab-grid { grid-template-columns: 1fr 1fr; } /* 2 colunas no desktop/tablet */
+        }
+
+        .vocab-item {
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border-left: 4px solid var(--france-blue);
+        }
+
+        /* Topo do Card: Exemplo em Francês + Botão de Áudio */
+        .vocab-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .vocab-fr {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            padding-right: 10px;
+        }
+        .vocab-ipa-word {
+            display: block;
+            font-family: Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--france-red);
+            margin-top: 4px;
+        }
+        
+        /* Botão de Áudio */
+        .audio-btn {
+            background-color: #f0f5ff;
+            border: 1px solid #dbeafe;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            color: var(--france-blue);
+        }
+        .audio-btn:hover, .audio-btn:active {
+            background-color: var(--france-blue);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Detalhes do Card */
+        .vocab-details {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .vocab-pt {
+            font-size: 0.95rem;
+            color: #374151;
+            font-weight: 600;
+        }
+        .vocab-tip {
+            font-size: 0.85rem;
+            color: #6b7280;
+            font-style: italic;
+            background: #f9fafb;
+            padding: 6px;
+            border-radius: 4px;
+            margin-top: 4px;
+        }
+
+        /* Texto e Quiz */
+        .text-container { background-color: #fff; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; line-height: 1.6; margin-bottom: 1.5rem;}
+        .quiz-container { background-color: #f0f5ff; border: 1px solid #93c5fd; padding: 1.5rem; margin-top: 1.5rem; border-radius: 12px; }
+        .quiz-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .quiz-container li { margin-bottom: 1rem; font-weight: 600;}
+        .quiz-container ul { list-style-type: upper-alpha; padding-left: 1.5rem; margin-top: 0.5rem; font-weight: 400;}
+        
+        /* Secção 6: Exercícios */
+        .exercises-container { background-color: #fafafa; border: 1px solid #e5e7eb; padding: 1.5rem; border-radius: 12px; }
+        .exercises-container ol { list-style-type: decimal; padding-left: 1.5rem; }
+        .exercises-container li { margin-bottom: 0.8rem; }
+        .fill-in-blank { display: inline-block; width: 100px; border-bottom: 1px solid #999; margin: 0 5px; text-align: center; }
+
+        /* Acordeão (Gabarito) */
+        details { cursor: pointer; margin-top: 1.5rem; background: white; border: 1px solid #e5e7eb; border-radius: 8px; padding: 10px; }
+        summary { font-weight: 600; color: var(--france-blue); padding-left: 5px; outline: none; }
+        .answer { background-color: #e0f2fe; padding: 1rem; border-radius: 5px; margin-top: 1rem; font-size: 0.95rem; color: #1e3a8a;}
+
+        /* Rodapé */
+        .page-footer { margin-top: 3rem; padding-top: 1rem; text-align: center; }
+        .footer-line { display: flex; height: 4px; width: 100%; margin-top: 1rem; }
+    </style>
+</head>
+<body>
+
+    <div class="page-container">
+        
+        <!-- Botão Voltar ao Menu (TOPO) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Secção 1: Apresentação da Aula -->
+        <header class="lesson-header">
+            <h2>Aula 18</h2>
+            <h1 class="title-font">A Cidade</h1>
+            <p><strong>Tema Central:</strong> Descrever a cidade, localizar edifícios e serviços. <br>
+            <strong>Foco Gramatical:</strong> O <code>Passé Composé</code> com <code>être</code>.</p>
+        </header>
+
+        <!-- Secção 2: Aula Gramatical -->
+        <section>
+            <h3 class="section-header"><span>📖</span>Aula Gramatical</h3>
+            
+            <div class="grammar-box">
+                <h4>Subtópico 1: O Passé Composé com o Auxiliar "être"</h4>
+                <p>Enquanto a maioria dos verbos usa <code>avoir</code> no <code>passé composé</code>, um grupo específico de verbos (e todos os verbos pronominais) usa o auxiliar <strong>être</strong>. Estes verbos geralmente indicam movimento ou uma mudança de estado.</p>
+                <p class="mt-2 font-bold text-blue-700">A estrutura é: Sujeito + <code>être</code> (presente) + Particípio Passado</p>
+                <p class="mt-2 p-3 bg-red-50 border-l-4 border-red-500 rounded text-sm text-gray-800"><strong>A Regra Mais Importante:</strong> Quando se usa <code>être</code>, o <strong>particípio passado concorda em género e número com o sujeito</strong>.</p>
+                <ul class="list-disc pl-5 mt-2 space-y-1 text-gray-700">
+                    <li>Feminino: adiciona-se <strong>-e</strong>. (Ex: allée)</li>
+                    <li>Plural: adiciona-se <strong>-s</strong>. (Ex: allés)</li>
+                    <li>Feminino plural: adiciona-se <strong>-es</strong>. (Ex: allées)</li>
+                </ul>
+                
+                <h5 class="mt-4 font-bold text-gray-800">Exemplo de Conjugação (verbo <code>aller</code> - ir):</h5>
+                <div class="table-wrapper">
+                    <table class="grammar-table text-center">
+                        <thead>
+                            <tr>
+                                <th>Pronome</th>
+                                <th>Conjugação</th>
+                                <th>Tradução</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Je suis</strong></td>
+                                <td>allé <button class="inline-audio-btn text-xs" onclick="playAudio(`Je suis allé`)">🔊</button> / allée <button class="inline-audio-btn text-xs" onclick="playAudio(`Je suis allée`)">🔊</button></td>
+                                <td>Eu fui</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tu es</strong></td>
+                                <td>allé <button class="inline-audio-btn text-xs" onclick="playAudio(`Tu es allé`)">🔊</button> / allée <button class="inline-audio-btn text-xs" onclick="playAudio(`Tu es allée`)">🔊</button></td>
+                                <td>Tu foste</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Il est</strong></td>
+                                <td>allé <button class="inline-audio-btn text-xs" onclick="playAudio(`Il est allé`)">🔊</button></td>
+                                <td>Ele foi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Elle est</strong></td>
+                                <td>allée <button class="inline-audio-btn text-xs" onclick="playAudio(`Elle est allée`)">🔊</button></td>
+                                <td>Ela foi</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Nous sommes</strong></td>
+                                <td>allés <button class="inline-audio-btn text-xs" onclick="playAudio(`Nous sommes allés`)">🔊</button> / allées <button class="inline-audio-btn text-xs" onclick="playAudio(`Nous sommes allées`)">🔊</button></td>
+                                <td>Nós fomos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Vous êtes</strong></td>
+                                <td>allé(s) / allée(s) <button class="inline-audio-btn text-xs" onclick="playAudio(`Vous êtes allés`)">🔊</button></td>
+                                <td>O senhor foi / Vocês foram</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ils sont</strong></td>
+                                <td>allés <button class="inline-audio-btn text-xs" onclick="playAudio(`Ils sont allés`)">🔊</button></td>
+                                <td>Eles foram</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Elles sont</strong></td>
+                                <td>allées <button class="inline-audio-btn text-xs" onclick="playAudio(`Elles sont allées`)">🔊</button></td>
+                                <td>Elas foram</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grammar-box">
+                <h4>Subtópico 2: Os Verbos que usam "être" ("A Casa de Être")</h4>
+                <p>Uma forma fácil de memorizar os principais verbos que usam <code>être</code> é pensar numa casa ("La Maison d'Être") ou usar o acrónimo DR MRS VANDERTRAMP.</p>
+                
+                <div class="table-wrapper mt-4">
+                    <table class="grammar-table">
+                        <thead>
+                            <tr>
+                                <th>Verbo (Particípio)</th>
+                                <th>Tradução</th>
+                                <th>Verbo (Particípio)</th>
+                                <th>Tradução</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Devenir</strong> <span class="text-gray-500">(devenu)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Devenir, devenu`)">🔊</button></td>
+                                <td>Tornar-se</td>
+                                <td><strong>Monter</strong> <span class="text-gray-500">(monté)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Monter, monté`)">🔊</button></td>
+                                <td>Subir</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Revenir</strong> <span class="text-gray-500">(revenu)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Revenir, revenu`)">🔊</button></td>
+                                <td>Voltar</td>
+                                <td><strong>Rester</strong> <span class="text-gray-500">(resté)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Rester, resté`)">🔊</button></td>
+                                <td>Ficar</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mourir</strong> <span class="text-gray-500">(mort)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Mourir, mort`)">🔊</button></td>
+                                <td>Morrer</td>
+                                <td><strong>Sortir</strong> <span class="text-gray-500">(sorti)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Sortir, sorti`)">🔊</button></td>
+                                <td>Sair</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Rentrer</strong> <span class="text-gray-500">(rentré)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Rentrer, rentré`)">🔊</button></td>
+                                <td>Regressar</td>
+                                <td><strong>Venir</strong> <span class="text-gray-500">(venu)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Venir, venu`)">🔊</button></td>
+                                <td>Vir</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Arriver</strong> <span class="text-gray-500">(arrivé)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Arriver, arrivé`)">🔊</button></td>
+                                <td>Chegar</td>
+                                <td><strong>Aller</strong> <span class="text-gray-500">(allé)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Aller, allé`)">🔊</button></td>
+                                <td>Ir</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Naître</strong> <span class="text-gray-500">(né)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Naître, né`)">🔊</button></td>
+                                <td>Nascer</td>
+                                <td><strong>Descendre</strong> <span class="text-gray-500">(descendu)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Descendre, descendu`)">🔊</button></td>
+                                <td>Descer</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Entrer</strong> <span class="text-gray-500">(entré)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Entrer, entré`)">🔊</button></td>
+                                <td>Entrar</td>
+                                <td><strong>Partir</strong> <span class="text-gray-500">(parti)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Partir, parti`)">🔊</button></td>
+                                <td>Partir</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tomber</strong> <span class="text-gray-500">(tombé)</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Tomber, tombé`)">🔊</button></td>
+                                <td>Cair</td>
+                                <td><strong>Passer</strong> <span class="text-gray-500">(passé)*</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`Passer, passé`)">🔊</button></td>
+                                <td>Passar por</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="mt-2 text-sm text-gray-600"><strong>*Nota sobre "passer":</strong> Usa <code>être</code> quando significa "passar por um lugar" (Je suis passé par la poste). Usa <code>avoir</code> quando significa "passar tempo" (J'ai passé une bonne journée).</p>
+            </div>
+
+            <div class="pronunciation-tip">
+                <h4>💡 Dica de Pronúncia: O "e" final do feminino</h4>
+                <p>Quando adicionamos um <strong>-e</strong> ao particípio passado para o feminino (ex: <code>arrivé</code> -> <code>arrivée</code>), a pronúncia da consoante anterior pode mudar. Por exemplo, em <code>mort</code> <span class="ipa-sound">/mɔʁ/</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`mort`)">🔊</button>, o 't' é mudo. Mas em <code>morte</code> <span class="ipa-sound">/mɔʁt/</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`morte`)">🔊</button>, o 't' é pronunciado.</p>
+                <p class="mt-2">O mesmo não acontece com <code>parti</code> <span class="ipa-sound">/paʁ.ti/</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`parti`)">🔊</button> vs <code>partie</code> <span class="ipa-sound">/paʁ.ti/</span> <button class="inline-audio-btn text-sm" onclick="playAudio(`partie`)">🔊</button> - a pronúncia é igual, mas a escrita muda. Preste atenção a estas subtilezas.</p>
+            </div>
+        </section>
+
+        <!-- Secção 3: Frases do Tema (Convertidas em Mobile Cards) -->
+        <section>
+            <h3 class="section-header"><span>🗣️</span>Frases do Tema</h3>
+            <p class="mb-4 text-gray-600">Ouça atentamente a pronúncia de cada frase e tente repetir em voz alta. Clique no botão de áudio 🔊 para escutar a voz nativa.</p>
+
+            <!-- Grupo 1: Ações no Passado (Movimento) -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Ações no Passado (Movimento)</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis né(e) dans cette ville. <span class="vocab-ipa-word">/ʒə sɥi ne dɑ̃ sɛt vil/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je suis né dans cette ville.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu nasci nesta cidade.</div>
+                        <div class="vocab-tip">Pronúncia: je suí nê dan séte víle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elle est allée à la mairie ce matin. <span class="vocab-ipa-word">/ɛl ɛ.t‿ a.le a la mɛ.ʁi sə ma.tɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Elle est allée à la mairie ce matin.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ela foi à câmara municipal esta manhã.</div>
+                        <div class="vocab-tip">Pronúncia: él é-ta-lê á la mé-Rí se ma-tan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous sommes arrivés hier soir. <span class="vocab-ipa-word">/nu sɔm.z‿ a.ʁi.ve jɛʁ swaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nous sommes arrivés hier soir.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nós chegámos ontem à noite.</div>
+                        <div class="vocab-tip">Pronúncia: nu sóme-za-Ri-vê i-ér suár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ils sont passés par le pont. <span class="vocab-ipa-word">/il sɔ̃ pa.se paʁ lə pɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Ils sont passés par le pont.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eles passaram pela ponte.</div>
+                        <div class="vocab-tip">Pronúncia: il son pa-sê par le pon</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Tu es monté(e) en haut de la tour. <span class="vocab-ipa-word">/ty ɛ mɔ̃.te ɑ̃ o də la tuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Tu es monté en haut de la tour.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Tu subiste ao cimo da torre.</div>
+                        <div class="vocab-tip">Pronúncia: tu é mon-tê an ô de la túr</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Les touristes sont descendus du bus. <span class="vocab-ipa-word">/le tu.ʁist sɔ̃ de.sɑ̃.dy dy bys/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Les touristes sont descendus du bus.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Os turistas desceram do autocarro.</div>
+                        <div class="vocab-tip">Pronúncia: lê tu-Ríste son de-san-du du bus</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis entré(e) dans le musée. <span class="vocab-ipa-word">/ʒə sɥi.z‿ ɑ̃.tʁe dɑ̃ lə my.ze/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je suis entré dans le musée.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu entrei no museu.</div>
+                        <div class="vocab-tip">Pronúncia: je suí-zan-trê dan le mu-zê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elle est sortie de la bibliothèque. <span class="vocab-ipa-word">/ɛl ɛ sɔʁ.ti də la bi.bli.jɔ.tɛk/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Elle est sortie de la bibliothèque.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ela saiu da biblioteca.</div>
+                        <div class="vocab-tip">Pronúncia: él é sor-tí de la bi-bli-o-téque</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Mes amies sont venues me voir. <span class="vocab-ipa-word">/mɛ.z‿ a.mi sɔ̃ vny mə vwaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Mes amies sont venues me voir.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">As minhas amigas vieram ver-me.</div>
+                        <div class="vocab-tip">Pronúncia: mê-za-mí son ve-nu me vuár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il est parti de la gare. <span class="vocab-ipa-word">/il ɛ paʁ.ti də la ɡaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il est parti de la gare.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Ele partiu da estação.</div>
+                        <div class="vocab-tip">Pronúncia: il é par-tí de la gáR</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous sommes restés au parc. <span class="vocab-ipa-word">/nu sɔm ʁɛs.te o paʁk/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nous sommes restés au parc.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nós ficámos no parque.</div>
+                        <div class="vocab-tip">Pronúncia: nu sóme Rés-tê ô párque</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La feuille est tombée de l'arbre. <span class="vocab-ipa-word">/la fœj ɛ tɔ̃.be də laʁbʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La feuille est tombée de l'arbre.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A folha caiu da árvore.</div>
+                        <div class="vocab-tip">Pronúncia: la fé-ie é tom-bê de lárbre</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Vous êtes retourné(e)s à l'hôtel ? <span class="vocab-ipa-word">/vu.z‿ ɛt ʁə.tuʁ.ne a lo.tɛl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Vous êtes retournés à l'hôtel ?`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Vocês voltaram para o hotel?</div>
+                        <div class="vocab-tip">Pronúncia: vu-zéte Re-tur-nê á lô-tél</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le grand-père de Paul est mort l'année dernière. <span class="vocab-ipa-word">/lə ɡʁɑ̃ pɛʁ də pɔl ɛ mɔʁ la.ne dɛʁ.njɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le grand-père de Paul est mort l'année dernière.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O avô do Paul morreu no ano passado.</div>
+                        <div class="vocab-tip">Pronúncia: le gran pér de pôle é mór la-nê dér-ni-ér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Elles sont rentrées tard. <span class="vocab-ipa-word">/ɛl sɔ̃ ʁɑ̃.tʁe taʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Elles sont rentrées tard.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Elas regressaram tarde (a casa).</div>
+                        <div class="vocab-tip">Pronúncia: él son Ran-trê tár</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grupo 2: Descrição e Localização na Cidade -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Descrição e Localização na Cidade</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La banque est à côté de la poste. <span class="vocab-ipa-word">/la bɑ̃k ɛ.t‿ a ko.te də la pɔst/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La banque est à côté de la poste.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O banco fica ao lado dos correios.</div>
+                        <div class="vocab-tip">Pronúncia: la bânque é-tá cô-tê de la póste</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le cinéma est en face du restaurant. <span class="vocab-ipa-word">/lə si.ne.ma ɛ.t‿ ɑ̃ fas dy ʁɛs.tɔ.ʁɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le cinéma est en face du restaurant.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O cinema fica em frente ao restaurante.</div>
+                        <div class="vocab-tip">Pronúncia: le si-nê-má é-tan fásse du Rés-to-Ran</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis allé(e) au commissariat de police. <span class="vocab-ipa-word">/ʒə sɥi.z‿ a.le o kɔ.mi.sa.ʁja də pɔ.lis/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je suis allé au commissariat de police.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu fui à esquadra da polícia.</div>
+                        <div class="vocab-tip">Pronúncia: je suí-za-lê ô co-mi-sa-Ri-á de po-lísse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La cathédrale est le plus vieux bâtiment de la ville. <span class="vocab-ipa-word">/la ka.te.dʁal ɛ lə ply vjø bɑ.ti.mɑ̃ də la vil/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La cathédrale est le plus vieux bâtiment de la ville.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A catedral é o edifício mais antigo da cidade.</div>
+                        <div class="vocab-tip">Pronúncia: la ca-tê-drále é le plu vi-é ba-ti-man de la víle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'hôpital est loin du centre-ville. <span class="vocab-ipa-word">/lo.pi.tal ɛ lwɛ̃ dy sɑ̃.tʁə.vil/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'hôpital est loin du centre-ville.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O hospital fica longe do centro da cidade.</div>
+                        <div class="vocab-tip">Pronúncia: lô-pi-tál é luan du sântre-víle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il y a beaucoup de circulation dans cette rue. <span class="vocab-ipa-word">/il i a bo.ku də siʁ.ky.la.sjɔ̃ dɑ̃ sɛt ʁy/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il y a beaucoup de circulation dans cette rue.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Há muito trânsito nesta rua.</div>
+                        <div class="vocab-tip">Pronúncia: il i á bô-cu de sir-cu-la-si-on dan séte Ru</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le château est devenu un musée. <span class="vocab-ipa-word">/lə ʃɑ.to ɛ dəv.ny ɛ̃ my.ze/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le château est devenu un musée.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O castelo tornou-se um museu.</div>
+                        <div class="vocab-tip">Pronúncia: le xa-tô é de-ve-nu an mu-zê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je suis revenu(e) de mon voyage. <span class="vocab-ipa-word">/ʒə sɥi ʁəv.ny də mɔ̃ vwa.jaʒ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je suis revenu de mon voyage.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu voltei da minha viagem.</div>
+                        <div class="vocab-tip">Pronúncia: je suí Re-ve-nu de mon vuá-iáje</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La ville est très animée le soir. <span class="vocab-ipa-word">/la vil ɛ tʁɛ.z‿ a.ni.me lə swaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La ville est très animée le soir.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A cidade é muito animada à noite.</div>
+                        <div class="vocab-tip">Pronúncia: la víle é tré-za-ni-mê le suár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le théâtre se trouve sur la grande place. <span class="vocab-ipa-word">/lə te.ɑtʁ sə tʁuv syʁ la ɡʁɑ̃d plas/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le théâtre se trouve sur la grande place.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O teatro fica na praça grande.</div>
+                        <div class="vocab-tip">Pronúncia: le tê-á-tre se trúve sur la grânde plásse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Nous sommes passés devant la fontaine. <span class="vocab-ipa-word">/nu sɔm pa.se də.vɑ̃ la fɔ̃.tɛn/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Nous sommes passés devant la fontaine.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nós passámos em frente à fonte.</div>
+                        <div class="vocab-tip">Pronúncia: nu sóme pa-sê de-van la fon-téne</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La boulangerie est au coin de la rue. <span class="vocab-ipa-word">/la bu.lɑ̃.ʒʁi ɛ.t‿ o kwɛ̃ də la ʁy/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La boulangerie est au coin de la rue.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A padaria fica à esquina da rua.</div>
+                        <div class="vocab-tip">Pronúncia: la bu-lan-je-Rí é-tô cuan de la Ru</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'université a été construite au 19ème siècle. <span class="vocab-ipa-word">/ly.ni.vɛʁ.si.te a e.te kɔ̃s.tʁɥit o diz.nœ.vjɛm sjɛkl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'université a été construite au dix-neuvième siècle.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A universidade foi construída no século XIX.</div>
+                        <div class="vocab-tip">Pronúncia: lu-ni-ver-si-tê á ê-tê con-struíte ô diz-ne-vi-éme si-é-cle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ce quartier est très calme. <span class="vocab-ipa-word">/sə kaʁ.tje ɛ tʁɛ kalm/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Ce quartier est très calme.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Este bairro é muito calmo.</div>
+                        <div class="vocab-tip">Pronúncia: se car-ti-ê é tré cálme</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">J'habite dans la banlieue. <span class="vocab-ipa-word">/ʒa.bit dɑ̃ la bɑ̃.ljø/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`J'habite dans la banlieue.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu moro nos subúrbios.</div>
+                        <div class="vocab-tip">Pronúncia: ja-bíte dan la ban-li-é</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Les rues sont propres ici. <span class="vocab-ipa-word">/le ʁy sɔ̃ pʁɔpʁ‿ i.si/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Les rues sont propres ici.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">As ruas são limpas aqui.</div>
+                        <div class="vocab-tip">Pronúncia: lê Ru son pró-pre-i-sí</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le supermarché est derrière l'école. <span class="vocab-ipa-word">/lə sy.pɛʁ.maʁ.ʃe ɛ dɛ.ʁjɛʁ le.kɔl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le supermarché est derrière l'école.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O supermercado fica atrás da escola.</div>
+                        <div class="vocab-tip">Pronúncia: le su-pér-mar-xê é de-Ri-ér lê-cóle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'aéroport est situé en dehors de la ville. <span class="vocab-ipa-word">/la.e.ʁo.pɔʁ ɛ si.tɥe ɑ̃ də.ɔʁ də la vil/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'aéroport est situé en dehors de la ville.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O aeroporto está situado fora da cidade.</div>
+                        <div class="vocab-tip">Pronúncia: la-ê-Ro-pór é si-tu-ê an de-ór de la víle</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grupo 3: Observações sobre a Cidade -->
+            <h4 class="title-font text-2xl text-center fr-blue-text mt-8 mb-4">Observações sobre a Cidade</h4>
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Il y a une statue au milieu de la place. <span class="vocab-ipa-word">/il i a yn sta.ty o mi.ljø də la plas/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Il y a une statue au milieu de la place.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Há uma estátua no meio da praça.</div>
+                        <div class="vocab-tip">Pronúncia: il i á un sta-tú ô mi-li-é de la plásse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le feu est passé au vert. <span class="vocab-ipa-word">/lə fø ɛ pa.se o vɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le feu est passé au vert.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O semáforo ficou verde.</div>
+                        <div class="vocab-tip">Pronúncia: le fé é pa-sê ô vér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La pharmacie est ouverte 24h/24. <span class="vocab-ipa-word">/la faʁ.ma.si ɛ.t‿ u.vɛʁt vɛ̃t.katʁ œʁ syʁ vɛ̃t.katʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La pharmacie est ouverte vingt-quatre heures sur vingt-quatre.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A farmácia está aberta 24h por dia.</div>
+                        <div class="vocab-tip">Pronúncia: la far-ma-sí é-tu-vérte van-cá-tre-ér sur van-cátre</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le métro est le moyen de transport le plus rapide. <span class="vocab-ipa-word">/lə me.tʁo ɛ lə mwa.jɛ̃ də tʁɑ̃s.pɔʁ lə ply ʁa.pid/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le métro est le moyen de transport le plus rapide.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O metro é o meio de transporte mais rápido.</div>
+                        <div class="vocab-tip">Pronúncia: le mê-trô é le muá-ian de tran-spór le plu Ra-píde</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je me suis promené(e) le long de la rivière. <span class="vocab-ipa-word">/ʒə mə sɥi pʁɔm.ne lə lɔ̃ də la ʁi.vjɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je me suis promené le long de la rivière.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Passei ao longo do rio.</div>
+                        <div class="vocab-tip">Pronúncia: je me suí pro-me-nê le lon de la Ri-vi-ér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Les enfants sont allés au terrain de jeu. <span class="vocab-ipa-word">/le.z‿ ɑ̃.fɑ̃ sɔ̃.t‿ a.le o tɛ.ʁɛ̃ də ʒø/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Les enfants sont allés au terrain de jeu.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">As crianças foram ao parque infantil.</div>
+                        <div class="vocab-tip">Pronúncia: lê-zan-fan son-ta-lê ô tê-Ran de jé</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le marché a lieu tous les dimanches. <span class="vocab-ipa-word">/lə maʁ.ʃe a ljø tu le di.mɑ̃ʃ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le marché a lieu tous les dimanches.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O mercado acontece todos os domingos.</div>
+                        <div class="vocab-tip">Pronúncia: le mar-xê á li-é tu lê di-mânxe</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Ce gratte-ciel est impressionnant. <span class="vocab-ipa-word">/sə ɡʁat.sjɛl ɛ.t‿ ɛ̃.pʁɛ.sjɔ.nɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Ce gratte-ciel est impressionnant.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Este arranha-céus é impressionante.</div>
+                        <div class="vocab-tip">Pronúncia: se gráte-si-él é-tan-pré-si-o-nan</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La zone piétonne est très agréable. <span class="vocab-ipa-word">/la zon pje.tɔn ɛ tʁɛ.z‿ a.ɡʁe.abl/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La zone piétonne est très agréable.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A zona pedonal é muito agradável.</div>
+                        <div class="vocab-tip">Pronúncia: la zône pi-ê-tóne é tré-za-grê-á-ble</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">On est monté au dernier étage. <span class="vocab-ipa-word">/ɔ̃.n‿ ɛ mɔ̃.te o dɛʁ.njɛ.ʁ‿ e.taʒ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`On est monté au dernier étage.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Nós subimos ao último andar.</div>
+                        <div class="vocab-tip">Pronúncia: on-é mon-tê ô dér-ni-ér-ê-táje</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La vue d'ici est magnifique. <span class="vocab-ipa-word">/la vy di.si ɛ ma.ɲi.fik/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La vue d'ici est magnifique.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A vista daqui é magnífica.</div>
+                        <div class="vocab-tip">Pronúncia: la vu di-sí é ma-nhi-fíque</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La mairie est fermée le week-end. <span class="vocab-ipa-word">/la mɛ.ʁi ɛ fɛʁ.me lə wi.kɛnd/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La mairie est fermée le week-end.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A câmara municipal está fechada ao fim de semana.</div>
+                        <div class="vocab-tip">Pronúncia: la mé-Rí é fér-mê le uí-quénde</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le stade est plein de supporters. <span class="vocab-ipa-word">/lə stad ɛ plɛ̃ də sy.pɔʁ.tɛʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le stade est plein de supporters.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O estádio está cheio de adeptos.</div>
+                        <div class="vocab-tip">Pronúncia: le stáde é plan de su-por-tér</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Je ne suis jamais allé(e) à l'opéra. <span class="vocab-ipa-word">/ʒə nə sɥi ʒa.mɛ.z‿ a.le a lɔ.pe.ʁa/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Je ne suis jamais allé à l'opéra.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Eu nunca fui à ópera.</div>
+                        <div class="vocab-tip">Pronúncia: je ne suí ja-mé-za-lê á lô-pê-Rá</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La ville a beaucoup changé. <span class="vocab-ipa-word">/la vil a bo.ku ʃɑ̃.ʒe/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La ville a beaucoup changé.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A cidade mudou muito.</div>
+                        <div class="vocab-tip">Pronúncia: la víle á bô-cu xan-jê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le parking est souterrain. <span class="vocab-ipa-word">/lə paʁ.kiŋ ɛ su.tɛ.ʁɛ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le parking est souterrain.`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O parque de estacionamento é subterrâneo.</div>
+                        <div class="vocab-tip">Pronúncia: le par-kíngue é su-tê-Ran</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 4: Texto e Quiz -->
+        <section>
+            <h3 class="section-header"><span>✍️</span>Texto e Quiz</h3>
+            <div class="text-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-gray-200 pb-2">Une Journée à Lyon</h4>
+                <p class="text-gray-700">
+                    La semaine dernière, mes amis et moi, nous sommes allés à Lyon pour le week-end. Nous sommes partis de Paris très tôt le samedi matin. Le voyage en train a été rapide et nous sommes arrivés à la gare de Lyon-Part-Dieu vers 9 heures. D'abord, nous sommes montés à la basilique de Fourvière. La vue sur toute la ville était incroyable !
+                </p>
+                <p class="text-gray-700 mt-4">
+                    Ensuite, nous sommes descendus dans le Vieux Lyon. C'est un quartier magnifique avec des rues très anciennes. Nous sommes entrés dans une petite boutique de souvenirs. Après, nous sommes passés par la Place Bellecour, l'une des plus grandes places d'Europe. Pour le déjeuner, nous sommes allés dans un "bouchon lyonnais", un restaurant typique.
+                </p>
+                <p class="text-gray-700 mt-4">
+                    L'après-midi, ma copine Sophie est restée à l'hôtel pour se reposer, mais moi, je suis retourné me promener. Je suis passé par le parc de la Tête d'Or. Le soir, nous sommes sortis pour dîner. Nous sommes rentrés à l'hôtel très tard. Le dimanche, nous sommes repartis pour Paris, fatigués mais très contents de notre visite.
+                </p>
+            </div>
+            
+            <div class="quiz-container">
+                <h4 class="title-font text-xl text-blue-800 mb-4 border-b border-blue-200 pb-2">Quiz de Compreensão</h4>
+                <ol>
+                    <li>D'où sont-ils partis le samedi matin ?
+                        <ul><li>A) De Lyon.</li><li>B) De Marseille.</li><li>C) De Paris.</li></ul>
+                    </li>
+                    <li class="mt-4">Qu'est-ce qu'ils ont visité en premier à Lyon ?
+                        <ul><li>A) Le Vieux Lyon.</li><li>B) La basilique de Fourvière.</li><li>C) Le parc de la Tête d'Or.</li></ul>
+                    </li>
+                    <li class="mt-4">Où est-ce que Sophie est restée l'après-midi ?
+                        <ul><li>A) Au parc.</li><li>B) Dans un musée.</li><li>C) À l'hôtel.</li></ul>
+                    </li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito do Quiz</summary>
+                    <div class="answer">1-C, 2-B, 3-C</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- Secção 5: Vocabulário da Aula (Convertido para Cards Mobile) -->
+        <section>
+            <h3 class="section-header"><span>📚</span>Vocabulário da Aula</h3>
+            
+            <div class="vocab-grid">
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La ville <span class="vocab-ipa-word">/la vil/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La ville`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A cidade</div>
+                        <div class="vocab-tip">Pronúncia: la víle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le centre-ville <span class="vocab-ipa-word">/lə sɑ̃.tʁə.vil/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le centre-ville`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O centro da cidade</div>
+                        <div class="vocab-tip">Pronúncia: le sântre-víle</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le bâtiment <span class="vocab-ipa-word">/lə bɑ.ti.mɑ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le bâtiment`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O edifício</div>
+                        <div class="vocab-tip">Pronúncia: le ba-ti-man</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le quartier <span class="vocab-ipa-word">/lə kaʁ.tje/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le quartier`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O bairro</div>
+                        <div class="vocab-tip">Pronúncia: le car-ti-ê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le musée <span class="vocab-ipa-word">/lə my.ze/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le musée`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O museu</div>
+                        <div class="vocab-tip">Pronúncia: le mu-zê</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La mairie <span class="vocab-ipa-word">/la mɛ.ʁi/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La mairie`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A câmara municipal</div>
+                        <div class="vocab-tip">Pronúncia: la mé-Rí</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La cathédrale <span class="vocab-ipa-word">/la ka.te.dʁal/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La cathédrale`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A catedral</div>
+                        <div class="vocab-tip">Pronúncia: la ca-tê-drále</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'église (f) <span class="vocab-ipa-word">/le.ɡliz/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'église`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A igreja</div>
+                        <div class="vocab-tip">Pronúncia: lê-glíze</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La poste <span class="vocab-ipa-word">/la pɔst/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La poste`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">Os correios</div>
+                        <div class="vocab-tip">Pronúncia: la póste</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La banque <span class="vocab-ipa-word">/la bɑ̃k/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La banque`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O banco</div>
+                        <div class="vocab-tip">Pronúncia: la bânque</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">L'hôpital (m) <span class="vocab-ipa-word">/lɔ.pi.tal/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`L'hôpital`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O hospital</div>
+                        <div class="vocab-tip">Pronúncia: lô-pi-tál</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le pont <span class="vocab-ipa-word">/lə pɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le pont`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A ponte</div>
+                        <div class="vocab-tip">Pronúncia: le pon</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La place <span class="vocab-ipa-word">/la plas/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La place`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A praça</div>
+                        <div class="vocab-tip">Pronúncia: la plásse</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le parc <span class="vocab-ipa-word">/lə paʁk/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le parc`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O parque / jardim público</div>
+                        <div class="vocab-tip">Pronúncia: le párque</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La circulation <span class="vocab-ipa-word">/la siʁ.ky.la.sjɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La circulation`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O trânsito</div>
+                        <div class="vocab-tip">Pronúncia: la sir-cu-la-si-on</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le trottoir <span class="vocab-ipa-word">/lə tʁɔ.twaʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le trottoir`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O passeio</div>
+                        <div class="vocab-tip">Pronúncia: le tro-tuár</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le piéton <span class="vocab-ipa-word">/lə pje.tɔ̃/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le piéton`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O peão</div>
+                        <div class="vocab-tip">Pronúncia: le pi-ê-ton</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La fontaine <span class="vocab-ipa-word">/la fɔ̃.tɛn/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La fontaine`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A fonte</div>
+                        <div class="vocab-tip">Pronúncia: la fon-téne</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">Le château <span class="vocab-ipa-word">/lə ʃɑ.to/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`Le château`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">O castelo</div>
+                        <div class="vocab-tip">Pronúncia: le xa-tô</div>
+                    </div>
+                </div>
+
+                <div class="vocab-item">
+                    <div class="vocab-top">
+                        <div class="vocab-fr">La tour <span class="vocab-ipa-word">/la tuʁ/</span></div>
+                        <button class="audio-btn" onclick="playAudio(`La tour`)">🔊</button>
+                    </div>
+                    <div class="vocab-details">
+                        <div class="vocab-pt">A torre</div>
+                        <div class="vocab-tip">Pronúncia: la túr</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Secção 6: Exercícios Práticos -->
+        <section>
+            <h3 class="section-header"><span>✏️</span>Exercícios Práticos</h3>
+            <div class="exercises-container">
+                <ol>
+                    <li>Passe para o passé composé: "Elle va au cinéma." -> "Elle <span class="fill-in-blank"></span> au cinéma."</li>
+                    <li>Passe para o passé composé: "Nous partons à 8h." -> "Nous <span class="fill-in-blank"></span> à 8h."</li>
+                    <li>Passe para o passé composé: "Je reste à la maison." (sujeito feminino) -> "Je <span class="fill-in-blank"></span> à la maison."</li>
+                    <li>Traduza para francês: "Eles chegaram tarde."</li>
+                    <li>Passe para o passé composé: "Tu sors avec des amis." (sujeito masculino) -> "Tu <span class="fill-in-blank"></span> avec des amis."</li>
+                    <li>Traduza para francês: "Nós (só mulheres) nascemos em Lisboa."</li>
+                    <li>Passe para o passé composé: "Ils viennent chez moi." -> "Ils <span class="fill-in-blank"></span> chez moi."</li>
+                    <li>Traduza para francês: "Ela desceu as escadas."</li>
+                    <li>Passe para o passé composé (negativa): "Je ne sors pas." (sujeito masculino) -> "Je ne <span class="fill-in-blank"></span> pas sorti."</li>
+                    <li>Traduza para francês: "Vocês (plural, homens) entraram na loja."</li>
+                    <li>Passe para o passé composé: "Les filles tombent." -> "Les filles <span class="fill-in-blank"></span> ."</li>
+                    <li>Traduza para francês: "Eu (homem) passei pela padaria."</li>
+                    <li>Passe para o passé composé: "Vous rentrez à quelle heure ?" (formal, masculino) -> "Vous <span class="fill-in-blank"></span> à quelle heure ?"</li>
+                    <li>Traduza para francês: "Ele morreu em 1990."</li>
+                    <li>Passe para o passé composé: "Marie et Sophie montent." -> "Marie et Sophie <span class="fill-in-blank"></span>."</li>
+                </ol>
+                <details>
+                    <summary>Ver Gabarito dos Exercícios</summary>
+                    <div class="answer">
+                        1. est allée | 2. sommes partis | 3. suis restée | 4. Ils sont arrivés tard. | 5. es sorti | 6. Nous sommes nées à Lisbonne. | 7. sont venus | 8. Elle est descendue les escaliers. | 9. suis | 10. Vous êtes entrés dans le magasin. | 11. sont tombées | 12. Je suis passé par la boulangerie. | 13. êtes rentré | 14. Il est mort en 1990. | 15. sont montées
+                    </div>
+                </details>
+            </div>
+        </section>
+        
+        <!-- Secção 7: Conclusão -->
+        <section>
+            <h3 class="section-header"><span>🏁</span>Conclusão e Como Continuar a Aprender</h3>
+            <div class="grammar-box">
+                <p><strong>Bravo !</strong> Concluiu mais uma aula fundamental. Dominar o <code>passé composé</code> com <code>être</code> abre um novo mundo de possibilidades para contar as suas experiências. Agora já consegue descrever um passeio pela cidade, contar de onde veio, para onde foi e o que viu no passado, prestando atenção ao importante acordo do particípio passado.</p>
+                
+                <h4 class="mt-4 mb-2 text-xl font-bold">Dicas para praticar:</h4>
+                <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                    <li><strong>Conte o seu Fim de Semana:</strong> Descreva o que fez no último fim de semana usando verbos com <code>être</code>. "Samedi, je suis allé(e) au marché. Dimanche, je suis resté(e) à la maison."</li>
+                    <li><strong>Crie um Itinerário Passado:</strong> Imagine que visitou uma cidade. Escreva um pequeno parágrafo sobre o seu percurso. "Je suis arrivé(e) à la gare. Ensuite, je suis monté(e) à la cathédrale..."</li>
+                    <li><strong>Visualize a "Casa de Être":</strong> Desenhe ou visualize a "Maison d'Être" para ajudar a memorizar os verbos. Associe cada verbo a uma ação (subir/descer escadas, entrar/sair pela porta, etc.).</li>
+                </ul>
+                <p class="mt-4 text-center">Na próxima aula, vamos ao <strong>médico</strong>! Aprenderá a descrever sintomas e partes do corpo, um vocabulário crucial para qualquer situação de saúde. <strong class="fr-blue-text">À bientôt !</strong></p>
+            </div>
+        </section>
+
+        <!-- Botão Voltar ao Menu (RODAPÉ) -->
+        <a href="https://espaco-liberdade.github.io/FRA/" class="menu-btn mt-8">
+            ⬅ VOLTAR AO MENU PRINCIPAL
+        </a>
+
+        <!-- Rodapé Visual -->
+        <footer class="page-footer">
+            <p class="text-xs text-gray-500">Apostila de Francês Completa - Aula 18</p>
+            <div class="footer-line">
+                <div class="w-1/3 fr-blue-bg"></div>
+                <div class="w-1/3 bg-white"></div>
+                <div class="w-1/3 fr-red-bg"></div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO (Web Speech API Otimizada) -->
+    <script>
+        let voices = [];
+        
+        // Função para carregar as vozes do sistema
+        function loadVoices() { 
+            voices = window.speechSynthesis.getVoices(); 
+        }
+        
+        // Gatilho essencial para carregamento assíncrono no Mobile/Android
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        // Tentativa de carregamento imediato
+        loadVoices();
+
+        // Função de disparo do Áudio Nativo
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                // Cancela o áudio atual caso o aluno clique rapidamente em outro
+                window.speechSynthesis.cancel();
+
+                // Converte para minúsculas para otimizar leitura silábica/fonética
+                const textToRead = text.toLowerCase();
+                const utterance = new SpeechSynthesisUtterance(textToRead);
+                
+                // Força o idioma para FRANCÊS
+                utterance.lang = 'fr-FR'; 
+                utterance.rate = 0.85; // Velocidade ideal para aprendizagem
+
+                // Recarrega vozes se a array estiver vazia (bug comum no Android)
+                if (voices.length === 0) {
+                    voices = window.speechSynthesis.getVoices();
+                }
+                
+                // LÓGICA DE SELEÇÃO INTELIGENTE DE VOZ (Anti-sotaque Português)
+                let targetVoice = voices.find(voice => 
+                    voice.lang === 'fr-FR' && (voice.name.includes('Premium') || voice.name.includes('Google') || voice.name.includes('Enhanced') || voice.name.includes('Thomas') || voice.name.includes('Marie'))
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'fr-FR');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('fr'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                }
+
+                // Toca o áudio
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, a tecnologia de áudio não é suportada no seu navegador. Tente utilizar o Google Chrome ou Safari.");
+            }
+        }
+    </script>
+</body>
+</html>
